@@ -7,10 +7,11 @@ dotenv.config();
 async function bootstrap() {
   await initDb(); //base de datos
   const app = await NestFactory.create(AppModule);
-  await app.listen(process.env.PORT ?? 3000);
   app.enableCors({
-  origin: ['http://localhost:5173', 'http://localhost:4200'],
-  credentials: true,
+    origin: ['http://localhost:5173', 'http://localhost:4200'],
+    credentials: true,
 });
+  await app.listen(process.env.PORT ?? 3000);
+  
 }
 bootstrap();
